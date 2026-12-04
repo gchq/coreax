@@ -427,7 +427,7 @@ def density_preserving_umap(x: jnp.ndarray, n_components: int = 16) -> jnp.ndarr
     x_np = np.array(x)
 
     # Initialize UMAP with density-preserving option
-    umap_model = umap.UMAP(
+    umap_model = umap.UMAP(  # pyright: ignore[reportPrivateImportUsage]
         densmap=True, n_components=n_components, random_state=0, n_jobs=1
     )
 
