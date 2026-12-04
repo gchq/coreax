@@ -50,7 +50,9 @@ class ScoreNetwork(nn.Module):
     output_dim: int
 
     @nn.compact
-    def __call__(self, x: Shaped[Array, " b n d"]) -> Shaped[Array, " b output_dim"]:
+    def __call__(  # pylint: disable=arguments-differ
+        self, x: Shaped[Array, " b n d"]
+    ) -> Shaped[Array, " b output_dim"]:
         r"""
         Compute forward pass through a three-layer network with softplus activations.
 
